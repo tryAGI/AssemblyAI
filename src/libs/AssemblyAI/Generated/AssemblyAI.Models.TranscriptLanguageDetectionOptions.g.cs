@@ -9,27 +9,27 @@ namespace AssemblyAI
     public sealed partial class TranscriptLanguageDetectionOptions
     {
         /// <summary>
-        /// List of languages expected in the audio file. Defaults to `["all"]` when unspecified. See [Automatic Language Detection](https://www.assemblyai.com/docs/pre-recorded-audio/language-detection) for more details.
+        /// List of languages expected in the audio file. Defaults to all supported languages except `cy`, `mi`, `tl`, `ms`, `nn`, `si`, `jw`, `yo`, and `sr`. Set to `["all"]` to include them. See [Automatic Language Detection](https://www.assemblyai.com/docs/pre-recorded-audio/language-detection) for more details.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("expected_languages")]
         public global::System.Collections.Generic.IList<string>? ExpectedLanguages { get; set; }
 
         /// <summary>
-        /// If the detected language of the audio file is not in the list of expected languages, the `fallback_language` is used. Specify `["auto"]` to let our model choose the fallback language from `expected_languages` with the highest confidence score. See [Automatic Language Detection](https://www.assemblyai.com/docs/pre-recorded-audio/language-detection) for more details.<br/>
+        /// If the detected language of the audio file is not in the list of expected languages, the `fallback_language` is used. Specify `"auto"` to let our model choose the fallback language from `expected_languages` with the highest confidence score. See [Automatic Language Detection](https://www.assemblyai.com/docs/pre-recorded-audio/language-detection) for more details.<br/>
         /// Default Value: auto
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("fallback_language")]
         public string? FallbackLanguage { get; set; }
 
         /// <summary>
-        /// Whether [code switching](/speech-to-text/pre-recorded-audio/code-switching) should be detected.<br/>
+        /// Whether [code switching](https://www.assemblyai.com/docs/pre-recorded-audio/code-switching) should be detected. Only supported on Universal-2. AssemblyAI-STT-3.7 code-switches natively, so this option doesn't apply to it.<br/>
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("code_switching")]
         public bool? CodeSwitching { get; set; }
 
         /// <summary>
-        /// The confidence threshold for [code switching](/speech-to-text/pre-recorded-audio/code-switching) detection. If the code switching confidence is below this threshold, the transcript will be processed in the language with the highest `language_detection_confidence` score.<br/>
+        /// The confidence threshold for [code switching](https://www.assemblyai.com/docs/pre-recorded-audio/code-switching) detection. If the code switching confidence is below this threshold, the transcript will be processed in the language with the highest `language_detection_confidence` score.<br/>
         /// Default Value: 0.3
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("code_switching_confidence_threshold")]
@@ -61,18 +61,18 @@ namespace AssemblyAI
         /// Initializes a new instance of the <see cref="TranscriptLanguageDetectionOptions" /> class.
         /// </summary>
         /// <param name="expectedLanguages">
-        /// List of languages expected in the audio file. Defaults to `["all"]` when unspecified. See [Automatic Language Detection](https://www.assemblyai.com/docs/pre-recorded-audio/language-detection) for more details.
+        /// List of languages expected in the audio file. Defaults to all supported languages except `cy`, `mi`, `tl`, `ms`, `nn`, `si`, `jw`, `yo`, and `sr`. Set to `["all"]` to include them. See [Automatic Language Detection](https://www.assemblyai.com/docs/pre-recorded-audio/language-detection) for more details.
         /// </param>
         /// <param name="fallbackLanguage">
-        /// If the detected language of the audio file is not in the list of expected languages, the `fallback_language` is used. Specify `["auto"]` to let our model choose the fallback language from `expected_languages` with the highest confidence score. See [Automatic Language Detection](https://www.assemblyai.com/docs/pre-recorded-audio/language-detection) for more details.<br/>
+        /// If the detected language of the audio file is not in the list of expected languages, the `fallback_language` is used. Specify `"auto"` to let our model choose the fallback language from `expected_languages` with the highest confidence score. See [Automatic Language Detection](https://www.assemblyai.com/docs/pre-recorded-audio/language-detection) for more details.<br/>
         /// Default Value: auto
         /// </param>
         /// <param name="codeSwitching">
-        /// Whether [code switching](/speech-to-text/pre-recorded-audio/code-switching) should be detected.<br/>
+        /// Whether [code switching](https://www.assemblyai.com/docs/pre-recorded-audio/code-switching) should be detected. Only supported on Universal-2. AssemblyAI-STT-3.7 code-switches natively, so this option doesn't apply to it.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="codeSwitchingConfidenceThreshold">
-        /// The confidence threshold for [code switching](/speech-to-text/pre-recorded-audio/code-switching) detection. If the code switching confidence is below this threshold, the transcript will be processed in the language with the highest `language_detection_confidence` score.<br/>
+        /// The confidence threshold for [code switching](https://www.assemblyai.com/docs/pre-recorded-audio/code-switching) detection. If the code switching confidence is below this threshold, the transcript will be processed in the language with the highest `language_detection_confidence` score.<br/>
         /// Default Value: 0.3
         /// </param>
         /// <param name="localization">
